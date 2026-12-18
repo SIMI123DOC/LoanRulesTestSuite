@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.example.loan.business.LoanEligibilityServiceTest
 -------------------------------------------------------------------------------
-Tests run: 40, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 1.302 s -- in com.example.loan.business.LoanEligibilityServiceTest
+Tests run: 40, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.711 s -- in com.example.loan.business.LoanEligibilityServiceTest
