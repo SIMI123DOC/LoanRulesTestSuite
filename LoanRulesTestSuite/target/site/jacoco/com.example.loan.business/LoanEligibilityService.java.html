@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoanEligibilityService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">loan-rules-test-suite</a> &gt; <a href="index.source.html" class="el_package">com.example.loan.business</a> &gt; <span class="el_source">LoanEligibilityService.java</span></div><h1>LoanEligibilityService.java</h1><pre class="source lang-java linenums">package com.example.loan.business;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+<span class="fc" id="L5">public class LoanEligibilityService {</span>
+<span class="fc" id="L6"> private static final BigDecimal MIN_INCOME = new BigDecimal(&quot;25000&quot;);</span>
+<span class="fc" id="L7"> private static final BigDecimal MAX_DTI = new BigDecimal(&quot;0.40&quot;);</span>
+<span class="fc" id="L8"> private static final BigDecimal MAX_LOAN_MULTIPLIER = new BigDecimal(&quot;60&quot;);</span>
+
+ public EligibilityDecision evaluate(LoanApplicant a) {
+<span class="fc" id="L11">  validate(a);</span>
+<span class="fc" id="L12">  CreditBand band = creditBand(a.creditScore());</span>
+<span class="fc bfc" id="L13" title="All 4 branches covered.">  if (a.age() &lt; 21 || a.age() &gt; 60) return new EligibilityDecision(false, band, &quot;Age must be between 21 and 60&quot;);</span>
+<span class="fc bfc" id="L14" title="All 2 branches covered.">  if (band == CreditBand.POOR) return new EligibilityDecision(false, band, &quot;Credit score is below 650&quot;);</span>
+<span class="fc bfc" id="L15" title="All 2 branches covered.">  if (a.monthlyIncome().compareTo(MIN_INCOME) &lt; 0) return new EligibilityDecision(false, band, &quot;Monthly income is below 25000&quot;);</span>
+<span class="fc" id="L16">  BigDecimal dti = a.monthlyDebt().divide(a.monthlyIncome(), 6, RoundingMode.HALF_UP);</span>
+<span class="fc bfc" id="L17" title="All 2 branches covered.">  if (dti.compareTo(MAX_DTI) &gt; 0) return new EligibilityDecision(false, band, &quot;Debt-to-income ratio exceeds 40%&quot;);</span>
+<span class="fc bfc" id="L18" title="All 2 branches covered.">  if (a.employmentYears() &lt; 1) return new EligibilityDecision(false, band, &quot;Employment history must be at least one year&quot;);</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">  if (a.requestedLoan().compareTo(a.monthlyIncome().multiply(MAX_LOAN_MULTIPLIER)) &gt; 0)</span>
+<span class="fc" id="L20">   return new EligibilityDecision(false, band, &quot;Requested loan exceeds affordability limit&quot;);</span>
+<span class="fc" id="L21">  return new EligibilityDecision(true, band, &quot;Applicant satisfies all loan rules&quot;);</span>
+ }
+ public CreditBand creditBand(int score) {
+<span class="fc bfc" id="L24" title="All 4 branches covered.">  if (score &lt; 300 || score &gt; 900) throw new IllegalArgumentException(&quot;Credit score must be between 300 and 900&quot;);</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">  if (score &gt;= 750) return CreditBand.EXCELLENT;</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">  if (score &gt;= 650) return CreditBand.GOOD;</span>
+<span class="fc" id="L27">  return CreditBand.POOR;</span>
+ }
+ private void validate(LoanApplicant a) {
+<span class="fc bfc" id="L30" title="All 2 branches covered.">  if (a == null) throw new IllegalArgumentException(&quot;Applicant is required&quot;);</span>
+<span class="fc bfc" id="L31" title="All 4 branches covered.">  if (a.name() == null || a.name().isBlank()) throw new IllegalArgumentException(&quot;Applicant name is required&quot;);</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">  if (a.age() &lt;= 0) throw new IllegalArgumentException(&quot;Age must be positive&quot;);</span>
+<span class="fc bfc" id="L33" title="All 4 branches covered.">  if (a.monthlyIncome() == null || a.monthlyIncome().signum() &lt;= 0) throw new IllegalArgumentException(&quot;Monthly income must be positive&quot;);</span>
+<span class="fc bfc" id="L34" title="All 4 branches covered.">  if (a.monthlyDebt() == null || a.monthlyDebt().signum() &lt; 0) throw new IllegalArgumentException(&quot;Monthly debt cannot be negative&quot;);</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">  if (a.employmentYears() &lt; 0) throw new IllegalArgumentException(&quot;Employment years cannot be negative&quot;);</span>
+<span class="fc bfc" id="L36" title="All 4 branches covered.">  if (a.requestedLoan() == null || a.requestedLoan().signum() &lt;= 0) throw new IllegalArgumentException(&quot;Requested loan must be positive&quot;);</span>
+<span class="fc" id="L37"> }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

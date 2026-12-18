@@ -1,0 +1,6 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+loan-rules-test-suite,com.example.loan.business,LoanApplicant,0,24,0,0,0,1,0,1,0,1
+loan-rules-test-suite,com.example.loan.business,Main,3,56,0,0,1,10,1,1,1,1
+loan-rules-test-suite,com.example.loan.business,CreditBand,0,21,0,0,0,1,0,1,0,1
+loan-rules-test-suite,com.example.loan.business,LoanEligibilityService,0,211,0,44,0,27,0,27,0,5
+loan-rules-test-suite,com.example.loan.business,EligibilityDecision,0,12,0,0,0,1,0,1,0,1
